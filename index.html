@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Disease</title>
+    <style>
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+    
+        .navbar {
+            width: 100%;
+            background-color: rgb(28, 120, 239);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar .logo {
+            height: 50px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li {
+            display: inline;
+        }
+
+        .navbar ul li a {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+  
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 90vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .background-image {
+            position: absolute;
+            width: 100%;
+            height: 90%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .upload-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: rgba(0, 123, 255, 0.8);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .upload-btn:hover {
+            background-color: rgba(0, 123, 255, 1);
+        }
+
+
+        .info-section {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 20px;
+        }
+
+        .info-card {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .info-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+
+        footer {
+            background-color: rgb(28, 120, 239);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section {
+            margin-right: 50px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-section p {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="navbar">
+        <img src="{{ url_for('static', filename='i5.png') }}" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('upload') }}">Upload</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="hero">
+        <img src="{{ url_for('static', filename='I.webp') }}" alt="Background Image" class="background-image">
+        <a href="{{ url_for('upload') }}" class="upload-btn">Get Started</a>
+    </div>
+
+
+    <div class="info-section">
+        <div class="info-card">
+            <img src="{{ url_for('static', filename='i1.webp') }}" alt="What is Alzheimer's?">
+            <h2>What is Alzheimer's Disease?</h2>
+            <p>Alzheimer's disease is a progressive brain disorder that affects memory, thinking, and behavior. It is the most common cause of dementia in older adults.</p>
+        </div>
+        <div class="info-card">
+            <img src="{{ url_for('static', filename='i3.webp') }}" alt="Prevention and Care">
+            <h2>Prevention and Care</h2>
+            <p>While there's no cure, a healthy lifestyle, mental exercises, and social engagement can help reduce the risk and slow the progression of the disease.</p>
+        </div>
+        <div class="info-card">
+            <img src="{{ url_for('static', filename='i2.jpg') }}" alt="Symptoms of Alzheimer's">
+            <h2>Symptoms of Alzheimer's</h2>
+            <p>Common symptoms include memory loss, difficulty in problem-solving, confusion with time or place, mood swings, and difficulty completing familiar tasks.</p>
+        </div>
+    </div>
+
+
+    <footer>
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>📧 <a href="mailto:adear@nia.nih.gov">*********</a></p>
+            <p>📞 <a href="tel:8004384380">**********</a></p>
+            <p>💬 <a href="{{ url_for('about') }}">Contact us</a></p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Follow us</h3>
+            <p>📘 <a href="#">Facebook</a></p>
+            <p>✖ <a href="#">X/Twitter</a></p>
+            <p>🔗 <a href="#">LinkedIn</a></p>
+            <p>▶ <a href="#">YouTube</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

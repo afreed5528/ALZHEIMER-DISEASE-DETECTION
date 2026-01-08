@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload MRI for Classification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url("{{ url_for('static', filename='i7.webp') }}") no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin: 10px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #preview {
+            margin-top: 15px;
+            display: none;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        #results {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: lightgreen;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Upload MRI Image for Classification</h2>
+
+
+        <input type="file" id="imageInput" accept="image/*" onchange="previewImage()">
+        <img id="preview" />
+
+
+        <button onclick="submitImage()">Upload & Predict</button>
+
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function previewImage() {
+            const imageInput = document.getElementById('imageInput');
+            const preview = document.getElementById('preview');
+
+            if (imageInput.files && imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            }
+        }
+
+        function submitImage() {
+            const imageInput = document.getElementById('imageInput');
+            const resultsDiv = document.getElementById('results');
+
+            if (!imageInput.files.length) {
+                resultsDiv.innerHTML = '<p class="error">Please select an image.</p>';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', imageInput.files[0]);
+
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p class="error">${data.error}</p>`;
+                } else {
+                    resultsDiv.innerHTML = `
+                        <p>Prediction: <strong>${data.prediction}</strong></p>
+                        
+                    `;
+                }
+            })
+            .catch(error => {
+                resultsDiv.innerHTML = '<p class="error">Error processing image. Please try again.</p>';
+                console.error('Error:', error);
+            });
+        }
+    </script>
+
+</body>
+
+</html>
